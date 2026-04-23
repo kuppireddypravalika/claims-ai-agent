@@ -251,3 +251,14 @@ streamlit run app.py
 ## challenges 
 Handling messy and incomplete inputs was one of the main challenges in this problem. Each claim have different files and in different formats, I feel that make the pobelm challenging.
 One other thing is working on limitted resources.
+
+## Time Taken
+Initially, I experimented with a more fully agentic, planner-driven loop where the LLM decided every step. However, running this on a CPU-only setup with local Ollama models made the system slow and unstable, especially with repeated planner calls.
+
+Because of this, I shifted to a hybrid approach:
+- deterministic routing for simple, obvious steps
+- LLM planner only when multiple valid next actions exist
+
+This change made the system significantly more reliable and faster.
+
+Overall, the implementation took longer than initially expected (around 5 hours) because I spent time exploring and validating these design tradeoffs before settling on a stable  solution.
