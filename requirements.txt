@@ -1,0 +1,6 @@
+pydantic>=2.7.0
+pypdf>=4.2.0
+Pillow>=10.3.0
+pytesseract>=0.3.10
+pypdfium2>=4.29.0
+streamlit>=1.44.0

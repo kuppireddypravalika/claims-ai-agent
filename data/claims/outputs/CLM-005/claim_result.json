@@ -1,0 +1,212 @@
+{
+  "claim_id": "CLM-005",
+  "status": "incomplete",
+  "extracted_fields": {
+    "vin": {
+      "value": "1N4AL3AP8JC231504",
+      "confidence": "high",
+      "source": "settlement_breakdown.pdf",
+      "reason": null,
+      "supporting_documents": [
+        "settlement_breakdown.pdf"
+      ]
+    },
+    "date_of_loss": {
+      "value": "2026-03-28",
+      "confidence": "medium",
+      "source": "settlement_breakdown.pdf",
+      "reason": "Resolved from limited evidence for date_of_loss.",
+      "supporting_documents": [
+        "settlement_breakdown.pdf"
+      ]
+    },
+    "insurance_payout": {
+      "value": "31500.00",
+      "confidence": "high",
+      "source": "settlement_breakdown.pdf",
+      "reason": null,
+      "supporting_documents": [
+        "settlement_breakdown.pdf"
+      ]
+    },
+    "loan_balance": {
+      "value": "35120.75",
+      "confidence": "medium",
+      "source": "settlement_breakdown.pdf",
+      "reason": "Resolved from limited evidence for loan_balance.",
+      "supporting_documents": [
+        "settlement_breakdown.pdf"
+      ]
+    }
+  },
+  "documents": {
+    "identified": [
+      {
+        "file": "police_report.png",
+        "type": "police_report"
+      },
+      {
+        "file": "settlement_breakdown.pdf",
+        "type": "settlement_breakdown"
+      }
+    ],
+    "missing": [
+      "finance_agreement"
+    ],
+    "duplicates": []
+  },
+  "issues": [
+    {
+      "type": "low_confidence",
+      "description": "Low-confidence resolution for date_of_loss",
+      "details": "Resolved from limited evidence for date_of_loss.",
+      "documents": [
+        "settlement_breakdown.pdf"
+      ]
+    },
+    {
+      "type": "low_confidence",
+      "description": "Low-confidence resolution for loan_balance",
+      "details": "Resolved from limited evidence for loan_balance.",
+      "documents": [
+        "settlement_breakdown.pdf"
+      ]
+    },
+    {
+      "type": "missing",
+      "description": "Missing required document: finance_agreement",
+      "details": null,
+      "documents": []
+    }
+  ],
+  "next_action": {
+    "type": "message_customer",
+    "message": "Message customer with next steps."
+  },
+  "customer_message": "Hello, we reviewed claim CLM-005.\nWe still need the following required documents: finance agreement.\nPlease send the missing document(s) or clarify the missing information so we can continue.\nThank you.",
+  "tools_used": [
+    {
+      "step": 1,
+      "tool": "read_document",
+      "why": "The claim is incomplete and there are unread documents available. The police report and settlement breakdown are missing, both of which are crucial for the claim completion. I will prioritize reading the police report first to reduce uncertainty.",
+      "input_summary": {
+        "document_id": "police_report.png"
+      },
+      "output_summary": {
+        "read_method": "image_ocr",
+        "text_quality": "high",
+        "chars": 1508,
+        "duplicate_of": null,
+        "warnings": [
+          "OCR attempted: True",
+          "Native text chars: 0",
+          "OCR text chars: 1509"
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "tool": "read_document",
+      "why": "Only one unread document remains, so read it next.",
+      "input_summary": {
+        "document_id": "settlement_breakdown.pdf"
+      },
+      "output_summary": {
+        "read_method": "pdf_text",
+        "text_quality": "high",
+        "chars": 1062,
+        "duplicate_of": null,
+        "warnings": [
+          "OCR attempted: False",
+          "Native text chars: 1062",
+          "OCR text chars: 0"
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "tool": "extract_document_evidence",
+      "why": "The claim is incomplete and there are unanalyzed documents with high text quality. The police report and settlement breakdown documents are missing, both of which are required for the claim to be complete. Reading these documents may help reduce uncertainty. However, since they are currently unanalyzed, extracting evidence from them might provide more useful information. Since I am not instructed to prioritize reading over analyzing, I will choose extract_document_evidence.",
+      "input_summary": {
+        "document_id": "police_report.png"
+      },
+      "output_summary": {
+        "document_type": "police_report",
+        "document_confidence": "medium",
+        "evidence_count": 0
+      }
+    },
+    {
+      "step": 4,
+      "tool": "extract_document_evidence",
+      "why": "Only one read-but-unanalyzed document remains, so extract evidence from it next.",
+      "input_summary": {
+        "document_id": "settlement_breakdown.pdf"
+      },
+      "output_summary": {
+        "document_type": "settlement_breakdown",
+        "document_confidence": "high",
+        "evidence_count": 4
+      }
+    },
+    {
+      "step": 4,
+      "tool": "reconcile_claim_evidence",
+      "why": "All available documents were processed, so the claim evidence was reconciled.",
+      "input_summary": {
+        "documents": 2
+      },
+      "output_summary": {
+        "status": "incomplete",
+        "issues": 3
+      }
+    },
+    {
+      "step": 5,
+      "tool": "draft_customer_message",
+      "why": "The claim is incomplete after reconciliation, so draft a customer message.",
+      "input_summary": {
+        "status": "incomplete"
+      },
+      "output_summary": {
+        "message_chars": 202
+      }
+    }
+  ],
+  "planner_history": [
+    {
+      "thought": "The claim is incomplete and there are unread documents available. The police report and settlement breakdown are missing, both of which are crucial for the claim completion. I will prioritize reading the police report first to reduce uncertainty.",
+      "action": "read_document",
+      "arguments": {
+        "document_id": "police_report.png"
+      }
+    },
+    {
+      "thought": "Only one unread document remains, so read it next.",
+      "action": "read_document",
+      "arguments": {
+        "document_id": "settlement_breakdown.pdf"
+      }
+    },
+    {
+      "thought": "The claim is incomplete and there are unanalyzed documents with high text quality. The police report and settlement breakdown documents are missing, both of which are required for the claim to be complete. Reading these documents may help reduce uncertainty. However, since they are currently unanalyzed, extracting evidence from them might provide more useful information. Since I am not instructed to prioritize reading over analyzing, I will choose extract_document_evidence.",
+      "action": "extract_document_evidence",
+      "arguments": {
+        "document_id": "police_report.png"
+      }
+    },
+    {
+      "thought": "Only one read-but-unanalyzed document remains, so extract evidence from it next.",
+      "action": "extract_document_evidence",
+      "arguments": {
+        "document_id": "settlement_breakdown.pdf"
+      }
+    },
+    {
+      "thought": "The claim is incomplete after reconciliation, so draft a customer message.",
+      "action": "draft_customer_message",
+      "arguments": {}
+    }
+  ],
+  "reasoning_summary": "The claim is still missing required documents or required field coverage."
+}

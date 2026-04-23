@@ -1,0 +1,300 @@
+{
+  "claim_id": "CLM-004",
+  "status": "incomplete",
+  "extracted_fields": {
+    "vin": {
+      "value": null,
+      "confidence": null,
+      "source": null,
+      "reason": "No valid vin found.",
+      "supporting_documents": []
+    },
+    "date_of_loss": {
+      "value": null,
+      "confidence": null,
+      "source": null,
+      "reason": "No valid date_of_loss found.",
+      "supporting_documents": []
+    },
+    "insurance_payout": {
+      "value": null,
+      "confidence": null,
+      "source": null,
+      "reason": "No valid insurance_payout found.",
+      "supporting_documents": []
+    },
+    "loan_balance": {
+      "value": "19200.00",
+      "confidence": "high",
+      "source": "finance_agreement.png",
+      "reason": null,
+      "supporting_documents": [
+        "finance_agreement.png"
+      ]
+    }
+  },
+  "documents": {
+    "identified": [
+      {
+        "file": "finance_agreement.png",
+        "type": "finance_agreement"
+      },
+      {
+        "file": "police_report.png",
+        "type": "police_report"
+      },
+      {
+        "file": "settlement_breakdown.png",
+        "type": "settlement_breakdown"
+      },
+      {
+        "file": "tow_receipt.png",
+        "type": "supporting_document"
+      }
+    ],
+    "missing": [],
+    "duplicates": []
+  },
+  "issues": [
+    {
+      "type": "missing",
+      "description": "Missing required field: vin",
+      "details": null,
+      "documents": []
+    },
+    {
+      "type": "missing",
+      "description": "Missing required field: date_of_loss",
+      "details": null,
+      "documents": []
+    },
+    {
+      "type": "missing",
+      "description": "Missing required field: insurance_payout",
+      "details": null,
+      "documents": []
+    }
+  ],
+  "next_action": {
+    "type": "message_customer",
+    "message": "Message customer with next steps."
+  },
+  "customer_message": "Hello, we reviewed claim CLM-004.\nWe could not confirm these required details yet: date_of_loss, insurance_payout, vin.\nPlease send the missing document(s) or clarify the missing information so we can continue.\nThank you.",
+  "tools_used": [
+    {
+      "step": 1,
+      "tool": "read_document",
+      "why": "The claim is incomplete and there are unread documents available. The missing document types are police_report, finance_agreement, and settlement_breakdown. Among the unread documents, the police report is missing, which is crucial for the claim processing. Therefore, I will choose to read the police report.",
+      "input_summary": {
+        "document_id": "police_report.png"
+      },
+      "output_summary": {
+        "read_method": "image_ocr",
+        "text_quality": "high",
+        "chars": 1368,
+        "duplicate_of": null,
+        "warnings": [
+          "OCR attempted: True",
+          "Native text chars: 0",
+          "OCR text chars: 1369"
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "tool": "read_document",
+      "why": "Planner selected an invalid unread target, so falling back to the strongest unread document.",
+      "input_summary": {
+        "document_id": "settlement_breakdown.png"
+      },
+      "output_summary": {
+        "read_method": "image_ocr",
+        "text_quality": "high",
+        "chars": 859,
+        "duplicate_of": null,
+        "warnings": [
+          "OCR attempted: True",
+          "Native text chars: 0",
+          "OCR text chars: 860"
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "tool": "read_document",
+      "why": "The claim is incomplete and there are unread documents available. Among the unread documents, 'finance_agreement.png' and 'tow_receipt.png' are present. However, the missing document types are 'police_report', 'finance_agreement', and 'settlement_breakdown'. Since the unread documents do not include any of the missing ones, I will read the first unread document to reduce uncertainty. The document chosen is 'finance_agreement.png'.",
+      "input_summary": {
+        "document_id": "finance_agreement.png"
+      },
+      "output_summary": {
+        "read_method": "image_ocr",
+        "text_quality": "high",
+        "chars": 845,
+        "duplicate_of": null,
+        "warnings": [
+          "OCR attempted: True",
+          "Native text chars: 0",
+          "OCR text chars: 846"
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "tool": "read_document",
+      "why": "Only one unread document remains, so read it next.",
+      "input_summary": {
+        "document_id": "tow_receipt.png"
+      },
+      "output_summary": {
+        "read_method": "image_ocr",
+        "text_quality": "medium",
+        "chars": 637,
+        "duplicate_of": null,
+        "warnings": [
+          "OCR attempted: True",
+          "Native text chars: 0",
+          "OCR text chars: 638"
+        ]
+      }
+    },
+    {
+      "step": 5,
+      "tool": "extract_document_evidence",
+      "why": "The claim is incomplete and there are unanalyzed documents with high text quality. Reading the 'finance_agreement.png' document first could potentially provide useful evidence to progress the claim. However, since the document type is unknown, extracting its evidence might be more beneficial.",
+      "input_summary": {
+        "document_id": "finance_agreement.png"
+      },
+      "output_summary": {
+        "document_type": "finance_agreement",
+        "document_confidence": "medium",
+        "evidence_count": 1
+      }
+    },
+    {
+      "step": 6,
+      "tool": "extract_document_evidence",
+      "why": "Read but unanalyzed documents still exist, so the next valid action must be extract_document_evidence.",
+      "input_summary": {
+        "document_id": "settlement_breakdown.png"
+      },
+      "output_summary": {
+        "document_type": "settlement_breakdown",
+        "document_confidence": "medium",
+        "evidence_count": 0
+      }
+    },
+    {
+      "step": 7,
+      "tool": "extract_document_evidence",
+      "why": "Read but unanalyzed documents still exist, so the next valid action must be extract_document_evidence.",
+      "input_summary": {
+        "document_id": "police_report.png"
+      },
+      "output_summary": {
+        "document_type": "police_report",
+        "document_confidence": "medium",
+        "evidence_count": 0
+      }
+    },
+    {
+      "step": 8,
+      "tool": "extract_document_evidence",
+      "why": "Only one read-but-unanalyzed document remains, so extract evidence from it next.",
+      "input_summary": {
+        "document_id": "tow_receipt.png"
+      },
+      "output_summary": {
+        "document_type": "supporting_document",
+        "document_confidence": "low",
+        "evidence_count": 0
+      }
+    },
+    {
+      "step": 8,
+      "tool": "reconcile_claim_evidence",
+      "why": "All available documents were processed, so the claim evidence was reconciled.",
+      "input_summary": {
+        "documents": 4
+      },
+      "output_summary": {
+        "status": "incomplete",
+        "issues": 3
+      }
+    },
+    {
+      "step": 9,
+      "tool": "draft_customer_message",
+      "why": "The claim is incomplete after reconciliation, so draft a customer message.",
+      "input_summary": {
+        "status": "incomplete"
+      },
+      "output_summary": {
+        "message_chars": 221
+      }
+    }
+  ],
+  "planner_history": [
+    {
+      "thought": "The claim is incomplete and there are unread documents available. The missing document types are police_report, finance_agreement, and settlement_breakdown. Among the unread documents, the police report is missing, which is crucial for the claim processing. Therefore, I will choose to read the police report.",
+      "action": "read_document",
+      "arguments": {
+        "document_id": "police_report.png"
+      }
+    },
+    {
+      "thought": "Planner selected an invalid unread target, so falling back to the strongest unread document.",
+      "action": "read_document",
+      "arguments": {
+        "document_id": "settlement_breakdown.png"
+      }
+    },
+    {
+      "thought": "The claim is incomplete and there are unread documents available. Among the unread documents, 'finance_agreement.png' and 'tow_receipt.png' are present. However, the missing document types are 'police_report', 'finance_agreement', and 'settlement_breakdown'. Since the unread documents do not include any of the missing ones, I will read the first unread document to reduce uncertainty. The document chosen is 'finance_agreement.png'.",
+      "action": "read_document",
+      "arguments": {
+        "document_id": "finance_agreement.png"
+      }
+    },
+    {
+      "thought": "Only one unread document remains, so read it next.",
+      "action": "read_document",
+      "arguments": {
+        "document_id": "tow_receipt.png"
+      }
+    },
+    {
+      "thought": "The claim is incomplete and there are unanalyzed documents with high text quality. Reading the 'finance_agreement.png' document first could potentially provide useful evidence to progress the claim. However, since the document type is unknown, extracting its evidence might be more beneficial.",
+      "action": "extract_document_evidence",
+      "arguments": {
+        "document_id": "finance_agreement.png"
+      }
+    },
+    {
+      "thought": "Read but unanalyzed documents still exist, so the next valid action must be extract_document_evidence.",
+      "action": "extract_document_evidence",
+      "arguments": {
+        "document_id": "settlement_breakdown.png"
+      }
+    },
+    {
+      "thought": "Read but unanalyzed documents still exist, so the next valid action must be extract_document_evidence.",
+      "action": "extract_document_evidence",
+      "arguments": {
+        "document_id": "police_report.png"
+      }
+    },
+    {
+      "thought": "Only one read-but-unanalyzed document remains, so extract evidence from it next.",
+      "action": "extract_document_evidence",
+      "arguments": {
+        "document_id": "tow_receipt.png"
+      }
+    },
+    {
+      "thought": "The claim is incomplete after reconciliation, so draft a customer message.",
+      "action": "draft_customer_message",
+      "arguments": {}
+    }
+  ],
+  "reasoning_summary": "The claim is still missing required documents or required field coverage."
+}
